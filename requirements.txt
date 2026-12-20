@@ -1,4 +1,4 @@
 streamlit
-python-dotnev
+python-dotenv
 google-genai
 pydantic
