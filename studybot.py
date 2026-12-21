@@ -10,7 +10,7 @@ from pydantic import BaseModel
 
 load_dotenv("key.env")
 client=genai.Client(
-    api_key=st.secrets["Gemini_API_Key"]
+    api_key=st.secrets["GEMINI_API_KEY"]
 )
 
 st.title("Cerebral AI")
