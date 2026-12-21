@@ -1,5 +1,6 @@
 import time
 import io
+import os
 import streamlit as st
 from dotenv import load_dotenv
 from google import genai
@@ -8,10 +9,12 @@ from pydantic import BaseModel
 
 
 
-load_dotenv("key.env")
-client=genai.Client(
-    api_key=st.secrets["GEMINI_API_KEY"]
-)
+load_dotenv()
+api_key=os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    st.warning("Please restart the website.")
+    st.stop()
 
 st.title("Cerebral AI")
 
