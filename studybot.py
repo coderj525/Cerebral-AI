@@ -13,8 +13,13 @@ load_dotenv()
 api_key=os.getenv("GEMINI_API_KEY")
 
 if not api_key:
-    st.warning("Please restart the website.")
-    st.stop()
+    try:
+        api_key = st.secrets["GEMINI_API_KEY"]
+    except (KeyError, FileNotFoundError):
+        st.error("API key not found.")
+        st.stop()
+
+client = genai.Client(api_key=api_key)
 
 st.title("Cerebral AI")
 
