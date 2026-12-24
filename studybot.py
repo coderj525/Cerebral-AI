@@ -15,7 +15,7 @@ try:
 except Exception as e:
     st.error(f"Could not read Streamlit Secrets: {type(e).__name__}")
     st.stop()
-api_key = cloud_key or os.getnev("GEMINI_API_Key")
+api_key = cloud_key or os.getenv("GEMINI_API_Key")
 if not api_key:
     st.warning("Sorry for the incovenience but the site is down.")
     st.stop()
